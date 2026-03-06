@@ -1,0 +1,129 @@
+﻿    <main class="container py-4 py-lg-5">
+    <section class="hero-section text-light p-4 p-lg-5 mb-5 hero-glow">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+
+                <p class="text-uppercase text-warning fw-semibold mb-2">Premium Elektrik Mağazası</p>
+                <h1 class="display-5 fw-bold mb-3">Elektrik House</h1>
+                <p class="lead text-light-emphasis mb-4">
+                    Müasir yaşam üçün premium işıqlandırma və elektrik həlləri
+                </p>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="https://elektrikhouse.az/Products" class="btn btn-warning btn-lg px-4">Məhsulları Al</a>
+                    <a href="https://elektrikhouse.az/Products" class="btn btn-outline-light btn-lg px-4">İşıqlandırmanı Kəşf Et</a>
+                </div>
+                <div class="d-flex align-items-center gap-4 mt-4">
+                    <div>
+                        <div class="fs-4 fw-bold">15k+</div>
+                        <div class="text-light-emphasis">Məhsul</div>
+                    </div>
+                    <div class="vr text-light"></div>
+                    <div>
+                        <div class="fs-4 fw-bold">4.9</div>
+                        <div class="text-light-emphasis">Müştəri reytinqi</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="ratio ratio-16x9">
+                    <img src="./Home - Elektrik House_files/3201d0d903724fee8bf01aae81b87be2.jpg" class="img-fluid rounded-4" alt="Elektrik House">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div>
+                <h2 class="h3 fw-bold text-dark section-title">Seçilmiş Kateqoriyalar</h2>
+                <p class="text-muted mb-0">Hər müasir interyer üçün seçilmiş kolleksiyalar.</p>
+            </div>
+            <a href="Details.cs" class="text-dark fw-semibold hover-underline">Hamısına bax</a>
+        </div>
+        <div class="row g-4">
+           
+            @foreach (var category in Model.Categories)
+            {
+                <div class="col-6 col-lg-3">
+                    <div class="glow-card text-light p-4 rounded-4 h-100">
+                        <div class="icon-badge mb-3"><i class="bi bi-lightning-charge"></i></div>
+                        <h3 class="h6 fw-semibold">@category.Name</h3>
+                        <p class="text-light-emphasis small mb-0">@category.Description</p>
+                    </div>
+                </div>
+            }
+            
+         
+        </div>
+    </section>
+    <div>
+        <div class=" d-flex align-items-center justify-content-between mb-4"">
+         @foreach (var product in Model.Products)
+            {
+                <div class="col-6 col-lg-3">
+
+                    <div class="card border-0 shadow-sm h-100">
+                        <img src="~/Home - Elektrik House_files/@product.ImageUrl" class="card-img-top" alt="@product.Name"
+                             onerror="this.src='/images/no-image.png';">
+                        
+                        <div class="card-body">
+                            <h3 class="h6 fw-semibold">@product.Name</h3>
+                            <p class="text-muted small">@product.Description</p>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="fw-semibold text-dark">@product.Price</span>
+                                <a class="btn btn-sm btn-outline-dark" asp-action="Details" asp-controller="Home">Ətraflı bax</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            
+      
+        </div>
+            
+       
+    </section>
+
+    <section class="mb-5 why-choose-section rounded-4 p-4 p-lg-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-5">
+                <h2 class="h3 fw-bold text-dark section-title">Niyə Bizi Seçməlisiniz</h2>
+                <p class="text-muted">
+                    Mütəxəssis dəstəyi və yüksək keyfiyyətli komponentlərlə müasir məkanları yüksəldən
+                    işıqlandırma həlləri.
+                </p>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="p-4 bg-white shadow-sm rounded-4 h-100">
+                            <div class="icon-badge mb-3"><i class="bi bi-award"></i></div>
+                            <h3 class="h6 fw-semibold">Sertifikatlı Keyfiyyət</h3>
+                            <p class="text-muted small mb-0">Etibarlı brendlər və təsdiqli təhlükəsizlik standartları.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 bg-white shadow-sm rounded-4 h-100">
+                            <div class="icon-badge mb-3"><i class="bi bi-truck"></i></div>
+                            <h3 class="h6 fw-semibold">Sürətli Çatdırılma</h3>
+                            <p class="text-muted small mb-0">Region üzrə etibarlı logistika.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 bg-white shadow-sm rounded-4 h-100">
+                            <div class="icon-badge mb-3"><i class="bi bi-headset"></i></div>
+                            <h3 class="h6 fw-semibold">Ekspert Dəstəyi</h3>
+                            <p class="text-muted small mb-0">Köməyə hazır işıqlandırma mütəxəssisləri.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="soft-divider my-5"></div>
+    </section>
+
+ 
+
+
+</main>
